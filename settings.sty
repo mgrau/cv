@@ -209,7 +209,7 @@
 % the year. Other entry types keep the upstream phys behavior.
 \renewbibmacro*{note+pages}{%
   \ifentrytype{article}
-    {}
+    {\iffieldequalstr{note}{accepted}{\printfield{note}}{}}
     {%
       \printfield{note}%
       \setunit{\bibpagespunct}%
