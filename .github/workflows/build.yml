@@ -12,8 +12,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      pages: write
-      id-token: write
 
     steps:
       - name: Checkout
@@ -92,9 +90,6 @@ jobs:
         with:
           path: _build
 
-      - name: Deploy to GitHub Pages
-        uses: actions/deploy-pages@v4
-
       - name: Publish PDFs as release
         uses: softprops/action-gh-release@v2
         with:
@@ -115,3 +110,25 @@ jobs:
           name: latex-logs
           path: "*.log"
           retention-days: 7
+
+  # Deploying in the same job as the upload races GitHub's artifact listing:
+  # deploy-pages runs a fraction of a second after the upload finalizes and
+  # intermittently finds 0 (or, after a re-run, 2) "github-pages" artifacts.
+  # A separate job only starts once the build job has finished, by which time
+  # the artifact is listed. The github-pages environment only admits main, so
+  # pull-request builds stop before this job.
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
