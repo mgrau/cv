@@ -137,6 +137,8 @@ def parse_students(path: Path) -> Dict[str, int]:
         "grad_former": odu_grad_fmr,
         "undergrad_former": odu_ug_fmr,
         "other": other,
+        "grad_total": odu_grad_cur + odu_grad_fmr,
+        "undergrad_total": odu_ug_cur + odu_ug_fmr,
         "odu_current": odu_grad_cur + odu_ug_cur,
         "odu_total": odu_grad_cur + odu_ug_cur + odu_grad_fmr + odu_ug_fmr,
         "total": odu_grad_cur + odu_ug_cur + odu_grad_fmr + odu_ug_fmr + other,
@@ -193,8 +195,14 @@ def write_macros(
         "",
         "% Student supervision counts (Old Dominion University)",
         cmd("CVgradcurrent", students.get("grad_current", 0)),
+        cmd("CVgradformer", students.get("grad_former", 0)),
+        cmd("CVgradtotal", students.get("grad_total", 0)),
         cmd("CVundergradcurrent", students.get("undergrad_current", 0)),
+        cmd("CVundergradformer", students.get("undergrad_former", 0)),
+        cmd("CVundergradtotal", students.get("undergrad_total", 0)),
         cmd("CVstudentscurrent", students.get("odu_current", 0)),
+        "% Students supervised before ODU (ETH Zurich, CU Boulder) and overall",
+        cmd("CVstudentsprior", students.get("other", 0)),
         cmd("CVstudentsall", students.get("total", 0)),
     ]
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")

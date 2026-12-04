@@ -163,9 +163,18 @@ Publications managed via BibTeX in `publications/`. Author name bolding is confi
 | `\CVgranttotal` | `sections/grants/awarded.md` | Total project funding — full award amounts (e.g. `\$2.6M`) |
 | `\CVgrantshare` | `sections/grants/awarded.md` | Attributed share — awards weighted by credit share (e.g. `\$2.3M`) |
 | `\CVgradcurrent` | `sections/students.md` | Current ODU grad students |
+| `\CVgradformer` | `sections/students.md` | Former ODU grad students |
+| `\CVgradtotal` | `sections/students.md` | All ODU grad students (current + former) |
 | `\CVundergradcurrent` | `sections/students.md` | Current ODU undergrad students |
+| `\CVundergradformer` | `sections/students.md` | Former ODU undergrad students |
+| `\CVundergradtotal` | `sections/students.md` | All ODU undergrad students (current + former) |
 | `\CVstudentscurrent` | `sections/students.md` | Total current ODU students |
+| `\CVstudentsprior` | `sections/students.md` | Students supervised before ODU (ETH Zürich, CU Boulder); not split by level |
 | `\CVstudentsall` | `sections/students.md` | All students ever supervised |
+
+ODU counts come from the `### Old Dominion University - Graduate|Undergraduate
+(Current|Former)` headings in `sections/students.md`; every bullet under any
+other `###` heading counts toward `\CVstudentsprior`.
 
 To add a new metric: extend `write_macros()` in `update_metrics.py` and add a row to this table.
 
